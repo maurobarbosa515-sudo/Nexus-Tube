@@ -44,6 +44,7 @@ import java.net.URL;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
+@androidx.annotation.OptIn(markerClass = androidx.media3.common.util.UnstableApi.class)
 public final class MainActivity extends Activity {
     private final ExecutorService network=Executors.newFixedThreadPool(3), images=Executors.newFixedThreadPool(4);
     private final LruCache<String,android.graphics.Bitmap> thumbs=new LruCache<String,android.graphics.Bitmap>(12*1024*1024) {
@@ -83,7 +84,7 @@ public final class MainActivity extends Activity {
     private GradientDrawable bg(int c,int r){GradientDrawable d=new GradientDrawable();d.setColor(c);d.setCornerRadius(dp(r));return d;}
     private void action(LinearLayout row,String title,Runnable cb){TextView t=label(title,15,WHITE,true);t.setGravity(Gravity.CENTER);t.setPadding(dp(12),0,dp(12),0);t.setMinHeight(dp(48));t.setOnClickListener(v->cb.run());row.addView(t,new LinearLayout.LayoutParams(-2,-2));}
     private void navItem(String icon,String title,Runnable cb){LinearLayout c=column();c.setGravity(Gravity.CENTER); TextView i=label(icon,23,WHITE,false),t=label(title,11,WHITE,false);i.setGravity(Gravity.CENTER);t.setGravity(Gravity.CENTER);c.addView(i);c.addView(t);c.setContentDescription(title);c.setOnClickListener(v->cb.run());nav.addView(c,new LinearLayout.LayoutParams(0,-1,1));}
-    private void reset(String name){generation++;releasePlayer();full=false;screen=name;active=null;header.setVisibility(View.VISIBLE);nav.setVisibility(View.VISIBLE);content.removeAllViews();scroll.scrollTo(0,0);}
+    private void reset(String name){generation++;releasePlayer();full=false;getWindow().getDecorView().setSystemUiVisibility(0);screen=name;active=null;header.setVisibility(View.VISIBLE);nav.setVisibility(View.VISIBLE);content.removeAllViews();scroll.scrollTo(0,0);}
     private void title(String name){TextView t=label(name,20,WHITE,true);t.setPadding(dp(16),dp(14),dp(16),dp(12));content.addView(t);}
     private void message(String text,Runnable retry){LinearLayout c=column();c.setGravity(Gravity.CENTER);c.setPadding(dp(28),dp(64),dp(28),dp(24));TextView t=label(text,16,GRAY,false);t.setGravity(Gravity.CENTER);c.addView(t);if(retry!=null)action(c,"Tentar novamente",retry);content.addView(c);}
     private void loading(){ProgressBar p=new ProgressBar(this);LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(dp(38),dp(38));lp.gravity=Gravity.CENTER_HORIZONTAL;lp.topMargin=dp(48);content.addView(p,lp);}
