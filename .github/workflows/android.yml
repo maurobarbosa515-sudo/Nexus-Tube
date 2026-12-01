@@ -32,14 +32,14 @@ jobs:
         run: gradle --no-daemon :app:testDebugUnitTest :app:lintDebug :app:assembleDebug
       - name: Verify APK signature
         run: |
-          cp app/build/outputs/apk/debug/app-debug.apk Nexus-Tube-1.0.0.apk
-          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose Nexus-Tube-1.0.0.apk
+          cp app/build/outputs/apk/debug/app-debug.apk Nexus-Tube-1.1.0.apk
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose Nexus-Tube-1.1.0.apk
       - name: Publish APK
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if gh release view v1.0.0 >/dev/null 2>&1; then
-            gh release upload v1.0.0 Nexus-Tube-1.0.0.apk --clobber
+          if gh release view v1.1.0 >/dev/null 2>&1; then
+            gh release upload v1.1.0 Nexus-Tube-1.1.0.apk --clobber
           else
-            gh release create v1.0.0 Nexus-Tube-1.0.0.apk --title "Nexus Tube 1.0.0" --notes "Versão de teste Android. Filtro experimental; login externo; APK assinado para testes." --prerelease
+            gh release create v1.1.0 Nexus-Tube-1.1.0.apk --title "Nexus Tube 1.1.0" --notes "Versão de teste Android. Interface nativa, player experimental, sem login Google; APK assinado para testes." --prerelease
           fi
