@@ -1,0 +1,10 @@
+<resources>
+<string name="app_name">Nexus Tube</string>
+<string name="error_title">Não foi possível carregar a página</string>
+<string name="error_body">Verifique sua conexão com a internet e tente novamente.</string>
+<string name="retry">Tentar novamente</string>
+<string name="external_error">Nenhum navegador disponível para abrir este link.</string>
+<string name="login_notice">O Google pode bloquear o login no aplicativo. A autenticação será aberta no navegador; a sessão não será importada.</string>
+<string name="continue_browser">Abrir navegador</string>
+<string name="cancel">Cancelar</string>
+</resources>
